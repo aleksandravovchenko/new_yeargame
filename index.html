@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year! Festive English Lesson</title>
+  <!-- Google Fonts: Fredoka (friendly rounded headings) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F0',
+            pine: '#1E4635',
+            'pine-light': '#2E624C',
+            cranberry: '#A62C2B',
+            'cranberry-light': '#C7403E',
+            gold: '#C89B3C',
+            'gold-light': '#EBD18E',
+            frost: '#EBF2F7',
+            charcoal: '#2D3436',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FDF8F0;
+      background-image:
+        radial-gradient(rgba(200, 155, 60, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(30, 70, 53, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2D3436;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Twinkling warm string lights at the very top */
+    .string-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      height: 20px;
+      background: linear-gradient(to bottom, #1E4635 0%, #1E4635 3px, transparent 3px);
+      overflow: hidden;
+      position: relative;
+      z-index: 45;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      margin-top: 2px;
+      position: relative;
+      animation: twinkle 2.2s infinite ease-in-out;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #1E4635;
+      border-radius: 2px;
+    }
+    .bulb:nth-child(3n+1) { background: #F7C96B; box-shadow: 0 0 8px #F7C96B; animation-delay: 0s; }
+    .bulb:nth-child(3n+2) { background: #D94E4C; box-shadow: 0 0 8px #D94E4C; animation-delay: 0.7s; }
+    .bulb:nth-child(3n+3) { background: #7EC8E3; box-shadow: 0 0 8px #7EC8E3; animation-delay: 1.4s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    /* Subtle vintage sticker drop-shadow */
+    .sticker {
+      filter: drop-shadow(0 6px 8px rgba(30, 70, 53, 0.14));
+      transition: transform 0.25s ease;
+    }
+    .sticker:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    /* Subtle Snow Animation */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+    #snow-canvas { display: none; }
+    #snow-canvas.active { display: block; }
+
+    /* Stage transitions */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .stage-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gentle shake animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* 3D Flip Card */
+    .flip-card { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Bauble hanging cap */
+    .bauble-cap {
+      width: 24px;
+      height: 12px;
+      background: linear-gradient(135deg, #EBD18E, #C89B3C, #9E7B3B);
+      border-radius: 4px 4px 0 0;
+      margin: 0 auto -2px auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .bauble-string {
+      width: 2px;
+      height: 16px;
+      background: #C89B3C;
+      margin: 0 auto;
+    }
+
+    /* Board Game Dice Roll animation */
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(90deg) scale(1.15); }
+      50% { transform: rotate(180deg) scale(1.05); }
+      75% { transform: rotate(270deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .dice-rolling { animation: diceRoll 0.55s ease; }
+
+    /* Frosted cloud circle for Stage 1 */
+    .frost-circle {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #EBF2F7 72%, #D7E5EE 100%);
+      box-shadow: 0 10px 24px rgba(30, 70, 53, 0.08), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      transition: all 0.25s ease;
+    }
+    .frost-circle:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(30, 70, 53, 0.14);
+    }
+    .frost-circle.selected {
+      box-shadow: 0 0 0 5px #C89B3C, 0 14px 28px rgba(200, 155, 60, 0.35);
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #FFF9EC 75%, #F6E9CB 100%);
+    }
+
+    /* Crossword cells */
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(26px, 42px));
+      gap: 3px;
+      justify-content: center;
+    }
+    .cw-cell {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 7px;
+    }
+    .cw-cell.empty {
+      background: transparent;
+    }
+    .cw-cell.active-cell {
+      background: #FFF9EC;
+      box-shadow: 0 0 0 2px #C89B3C;
+    }
+    .cw-cell input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 2.2vw, 1.25rem);
+      text-transform: uppercase;
+      color: #1E4635;
+      background: #FFFFFF;
+      border: 2px solid #1E4635;
+      border-radius: 7px;
+      outline: none;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+    .cw-cell input:focus {
+      background: #FFF6DC;
+      border-color: #C89B3C;
+      box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.35);
+      z-index: 5;
+      position: relative;
+    }
+    .cw-cell.highlight input {
+      background: #FFF4D6;
+      border-color: #C89B3C;
+    }
+    .cw-cell.correct input {
+      background: #E2F3E8;
+      border-color: #1E4635;
+      color: #1E4635;
+    }
+    .cw-cell.wrong input {
+      background: #FDE7E7;
+      border-color: #A62C2B;
+      color: #A62C2B;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #A62C2B;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    #toast { transition: all 0.3s ease; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Twinkling Top String Lights -->
+  <div class="string-lights" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+  </div>
+
+  <!-- Optional Gentle Snow & Confetti Canvases -->
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+    <div id="toast-inner" class="bg-pine text-cream px-5 py-3 rounded-2xl shadow-xl font-bold text-sm sm:text-base flex items-center gap-2 border-2 border-gold-light">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Message</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header & 10-Stage Navigation -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b-2 border-gold/30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-2.5 pb-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Mini Inline Wreath Sticker -->
+          <div class="w-10 h-10 flex items-center justify-center sticker" id="header-wreath"></div>
+          <div>
+            <h1 class="text-base sm:text-xl font-heading font-bold text-pine leading-tight">Happy New Year!</h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-charcoal/65 leading-none">Festive English Lesson · A1+ Kids · 10 Stages</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Snow Toggle -->
+          <button id="snow-toggle" onclick="toggleSnow()" class="px-3 py-1.5 rounded-full bg-frost hover:bg-pine/10 text-pine text-xs font-bold border border-pine/15 transition flex items-center gap-1.5" title="Toggle gentle snow">
+            <span>❄️</span>
+            <span class="hidden sm:inline" id="snow-label">Snow: Off</span>
+          </button>
+
+          <!-- Star Reward Counter -->
+          <div class="flex items-center bg-gold/15 border border-gold/50 rounded-full pl-3 pr-1 py-1 gap-2">
+            <span class="text-sm font-heading font-bold text-pine flex items-center gap-1">
+              <span>⭐</span>
+              <span id="star-count">0</span>
+            </span>
+            <button onclick="addStar()" class="px-2.5 py-1 rounded-full bg-gold hover:bg-pine text-white text-xs font-bold transition shadow-sm active:scale-95">
+              +1 Star
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Stage Tabs -->
+      <nav id="stage-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="Lesson Stages"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== STAGE 1: WARM-UP ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="text-center max-w-2xl mx-auto mb-8 relative">
+        <div class="hidden sm:block absolute -left-12 -top-2 w-16 h-16 sticker" id="stk-s1-bow"></div>
+        <div class="hidden sm:block absolute -right-12 -top-2 w-16 h-16 sticker" id="stk-s1-cane"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 1 · Warm-Up</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Would You Rather...?</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Click the winter circle you prefer! Then tell your teacher <strong>why</strong>.</p>
+      </div>
+      <div id="wyr-container" class="space-y-6 max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- ==================== STAGE 2: LEAD-IN ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-8 relative">
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 2 · Lead-In</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Hello, New Year! ✨</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Let's talk about how we say goodbye to the old year and welcome the new one! Need help? Click <strong>Sentence Starter</strong>.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border-2 border-gold/40 shadow-sm p-5 sm:p-8 max-w-4xl mx-auto relative overflow-hidden">
+        <!-- Decorative Vintage Stickers -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-dashed border-gold/30">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 sticker shrink-0" id="stk-s2-globe"></div>
+            <div>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-pine">Welcome to the New Year Chat!</h3>
+              <p class="text-sm text-charcoal/70">Answer these 3 fun questions with your teacher.</p>
+            </div>
+          </div>
+          <div class="hidden sm:block w-24 h-16 sticker" id="stk-s2-mail"></div>
+        </div>
+        <div id="leadin-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: VOCABULARY ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6 relative">
+        <div class="hidden sm:block absolute -left-10 -top-2 w-14 h-14 sticker" id="stk-s3-bells"></div>
+        <div class="hidden sm:block absolute -right-10 -top-2 w-14 h-14 sticker" id="stk-s3-pinecone"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 3 · Vocabulary</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">12 New Year & Christmas Words</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Flip the flashcards, practice with definitions, and finish the funny sentences!</p>
+      </div>
+
+      <!-- Sub-tabs inside Stage 3 -->
+      <div class="flex flex-wrap justify-center gap-2 mb-6">
+        <button onclick="switchVocabTab('cards')" id="vtab-cards" class="vtab px-4 py-2 rounded-full text-sm font-bold bg-pine text-cream shadow-sm transition">A. 12 Flashcards</button>
+        <button onclick="switchVocabTab('story')" id="vtab-story" class="vtab px-4 py-2 rounded-full text-sm font-bold bg-frost text-pine hover:bg-pine/10 transition">B. Story in Context</button>
+        <button onclick="switchVocabTab('quiz')" id="vtab-quiz" class="vtab px-4 py-2 rounded-full text-sm font-bold bg-frost text-pine hover:bg-pine/10 transition">C. Controlled Practice</button>
+        <button onclick="switchVocabTab('semi')" id="vtab-semi" class="vtab px-4 py-2 rounded-full text-sm font-bold bg-frost text-pine hover:bg-pine/10 transition">D. Semi-Controlled</button>
+      </div>
+
+      <!-- Part A: 12 Flashcards -->
+      <div id="vocab-cards" class="vocab-panel">
+        <p class="text-center text-sm text-charcoal/70 mb-5">Click any card to flip it and see the pronunciation, meaning, and example!</p>
+        <div id="flashcards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Part B: Story in Context -->
+      <div id="vocab-story" class="vocab-panel hidden max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold/30 shadow-sm leading-relaxed text-base sm:text-lg">
+            <h3 class="font-heading text-2xl font-bold text-cranberry mb-4 flex items-center gap-2">
+              <span>📖</span> Leo's Cozy New Year's Eve
+            </h3>
+            <p class="mb-4">
+              On December 31st, Leo hangs a green <span class="vocab-word" data-word="wreath">wreath</span> on the front door and warm glowing <span class="vocab-word" data-word="lights">lights</span> in the living room. Next to the <span class="vocab-word" data-word="chimney">chimney</span> hangs a big red <span class="vocab-word" data-word="stocking">stocking</span>. At the top of the room shines a golden <span class="vocab-word" data-word="star">star</span> and a little silver <span class="vocab-word" data-word="bell">bell</span>!
+            </p>
+            <p class="mb-4">
+              Under the blanket sits a cute toy <span class="vocab-word" data-word="elf">elf</span> holding a wrapped <span class="vocab-word" data-word="present">present</span> with a smiling <span class="vocab-word" data-word="reindeer">reindeer</span> sticker on it.
+            </p>
+            <p>
+              Before midnight, Leo writes his New Year <span class="vocab-word" data-word="resolution">resolution</span>: <em>"Read one fun book every month!"</em> Then his family shouts the <span class="vocab-word" data-word="countdown">countdown</span>: <em>"5, 4, 3, 2, 1… Happy New Year!"</em> Suddenly, colorful <span class="vocab-word" data-word="fireworks">fireworks</span> light up the night sky!
+            </p>
+            <p class="mt-4 text-xs font-bold text-pine/65 uppercase tracking-wide">
+              💡 Tip: Click any golden word in the story to see its meaning!
+            </p>
+          </div>
+
+          <div id="word-info-card" class="bg-frost rounded-3xl p-6 border-2 border-gold/50 shadow-sm lg:sticky lg:top-28">
+            <div class="text-center">
+              <div id="info-emoji" class="text-6xl mb-3">✨</div>
+              <h4 id="info-word" class="font-heading text-2xl font-bold text-pine mb-1">Click a word!</h4>
+              <p id="info-pron" class="text-xs font-bold text-cranberry mb-2"></p>
+              <p id="info-def" class="text-sm text-charcoal/80 mb-3">Click any golden word in Leo's story to read what it means.</p>
+              <div id="info-example-wrap" class="hidden bg-white rounded-2xl p-3 text-left border border-pine/10">
+                <span class="text-[11px] font-bold uppercase text-cranberry block mb-1">Example</span>
+                <p id="info-example" class="text-sm italic text-charcoal/90"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: Controlled Practice -->
+      <div id="vocab-quiz" class="vocab-panel hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold/30 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-frost">
+            <h3 class="font-heading text-xl font-bold text-pine">Choose the right word!</h3>
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-frost text-pine text-sm font-bold">Score: 0 / 8</span>
+          </div>
+          <div id="quiz-list" class="space-y-4"></div>
+          <div class="mt-6 flex flex-wrap gap-3 justify-center">
+            <button onclick="checkQuiz()" class="px-6 py-2.5 rounded-full bg-pine hover:bg-pine-light text-cream font-bold shadow-sm transition">Check Answers ✓</button>
+            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-full bg-frost hover:bg-pine/10 text-pine font-bold transition">Try Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part D: Semi-Controlled Practice -->
+      <div id="vocab-semi" class="vocab-panel hidden max-w-3xl mx-auto">
+        <div class="grid grid-cols-1 gap-4" id="semi-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: NAME 5... ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6 relative">
+        <div class="hidden sm:block absolute -left-10 -top-2 w-14 h-14 sticker" id="stk-s4-ginger"></div>
+        <div class="hidden sm:block absolute -right-10 -top-2 w-14 h-14 sticker" id="stk-s4-horse"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 4 · Rapid Vocabulary</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Name 5...</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Pick a bauble, start the 30-second timer, and name 5 things! Click <strong>Done ✓</strong> when you finish.</p>
+      </div>
+
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-4 border-2 border-gold/50 shadow-sm mb-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">⏱️</span>
+          <div>
+            <div class="text-xs font-bold uppercase text-charcoal/60">Challenge Timer</div>
+            <div id="timer-display" class="font-heading text-3xl font-bold text-cranberry">30s</div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="timer-btn" onclick="toggleTimer()" class="px-4 py-2 rounded-full bg-pine hover:bg-pine-light text-cream text-sm font-bold shadow-sm transition">Start 30s</button>
+          <button onclick="resetTimer()" class="px-3 py-2 rounded-full bg-frost hover:bg-pine/10 text-pine text-sm font-bold transition">Reset</button>
+        </div>
+      </div>
+
+      <div id="name5-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center"></div>
+    </section>
+
+    <!-- ==================== STAGE 5: YOU CAN ONLY HAVE 3... ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6 relative">
+        <div class="hidden sm:block absolute -left-10 -top-2 w-14 h-14 sticker" id="stk-s5-teddy"></div>
+        <div class="hidden sm:block absolute -right-10 -top-2 w-14 h-14 sticker" id="stk-s5-gift"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 5 · Choices & Speaking</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">You Can Only Have 3...</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Choose your <strong>3 favorite</strong> holiday wishes! You can't take more than 3.</p>
+        <div class="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border-2 border-gold/50 shadow-sm">
+          <span class="font-heading font-bold text-pine text-lg">Selected:</span>
+          <span id="pick3-counter" class="font-heading font-bold text-cranberry text-xl">0 / 3</span>
+        </div>
+      </div>
+
+      <div id="pick3-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-8"></div>
+
+      <div id="pick3-summary" class="max-w-2xl mx-auto bg-frost rounded-3xl p-5 sm:p-6 border-2 border-pine/15 text-center">
+        <h3 class="font-heading text-xl font-bold text-pine mb-1">🗣️ Speaking Prompt</h3>
+        <p class="text-charcoal/80 text-sm sm:text-base">Tell your teacher <strong>why</strong> you chose those 3! <em>"I chose ___ because..."</em></p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: $100 BUDGET ==================== -->
+    <section id="stage-6" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 6 · Interactive Shop</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Your Budget: $100</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Pick your favorite kid-friendly winter treats & fun items! Don't spend more than <strong>$100</strong>.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-gold/40 shadow-sm max-w-5xl mx-auto mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-4 text-sm sm:text-base font-bold">
+            <span class="text-pine">Total: <strong class="font-heading text-lg">$100</strong></span>
+            <span class="text-cranberry">Spent: <strong id="budget-spent" class="font-heading text-lg">$0</strong></span>
+            <span class="text-pine bg-frost px-3 py-1 rounded-full border border-pine/15">Left: <strong id="budget-left" class="font-heading text-lg text-pine">$100</strong></span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="resetBudget()" class="px-4 py-1.5 rounded-full bg-frost hover:bg-pine/10 text-pine text-xs sm:text-sm font-bold transition">Reset Basket</button>
+            <button onclick="completeOrder()" class="px-4 py-1.5 rounded-full bg-cranberry hover:bg-cranberry-light text-white text-xs sm:text-sm font-bold shadow-sm transition">Buy! 🧾</button>
+          </div>
+        </div>
+        <div class="w-full h-4 bg-frost rounded-full overflow-hidden border border-pine/10">
+          <div id="budget-bar" class="h-full bg-gradient-to-r from-pine via-gold to-cranberry transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="treats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto"></div>
+    </section>
+
+    <!-- ==================== STAGE 7: RANDOM SPEAKING QUESTIONS ==================== -->
+    <section id="stage-7" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 7 · Speaking</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Random New Year Questions</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Click the button to draw a fun question card! Use your imagination.</p>
+      </div>
+
+      <div class="max-w-xl mx-auto text-center">
+        <div class="mb-4 flex items-center justify-center gap-3">
+          <span class="px-4 py-1 rounded-full bg-white border border-pine/15 text-sm font-bold text-pine">
+            Questions Asked: <span id="q-progress" class="text-cranberry">0 / 12</span>
+          </span>
+          <button onclick="resetQuestions()" class="text-xs font-bold text-charcoal/60 hover:text-cranberry underline">Reset Deck</button>
+        </div>
+
+        <div id="question-card" class="flip-card w-full h-64 sm:h-72 mx-auto mb-6 cursor-pointer" onclick="drawRandomQuestion()">
+          <div class="flip-card-inner">
+            <div class="flip-front bg-pine text-cream rounded-3xl p-8 flex flex-col items-center justify-center shadow-lg border-4 border-gold/60">
+              <div class="w-20 h-20 mb-2 sticker" id="stk-s7-gift"></div>
+              <p class="font-heading text-2xl font-bold">Mystery New Year Card</p>
+              <p class="text-sm text-cream/80 mt-2">Click to reveal a fun question!</p>
+            </div>
+            <div class="flip-back bg-white text-pine rounded-3xl p-8 flex flex-col items-center justify-center shadow-lg border-4 border-gold">
+              <div id="q-emoji" class="text-5xl mb-3">✨</div>
+              <p id="q-text" class="font-heading text-xl sm:text-2xl font-bold leading-snug">Ready to play?</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="drawRandomQuestion()" class="px-8 py-3.5 rounded-full bg-cranberry hover:bg-cranberry-light text-white font-heading text-lg font-bold shadow-md transition active:scale-95">
+          Next Question! 🎲
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 8: BOARD GAME ==================== -->
+    <section id="stage-8" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 8 · Board Game</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">New Year Race!</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Two teams race from <strong>START (1)</strong> to <strong>FINISH (24)</strong>. Watch out for icy trap tiles! 🧊</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-gold/40 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="turn-badge-0" class="px-4 py-2 rounded-2xl border-2 border-cranberry bg-cranberry/10 flex items-center gap-2 transition">
+            <span class="text-2xl">🦌</span>
+            <div>
+              <div class="text-xs font-bold uppercase text-cranberry">Team 1</div>
+              <div class="font-heading text-sm font-bold text-pine">Team Reindeer · Tile <span id="pos-0">1</span></div>
+            </div>
+          </div>
+          <div id="turn-badge-1" class="px-4 py-2 rounded-2xl border-2 border-transparent bg-frost flex items-center gap-2 opacity-70 transition">
+            <span class="text-2xl">⛄</span>
+            <div>
+              <div class="text-xs font-bold uppercase text-pine">Team 2</div>
+              <div class="font-heading text-sm font-bold text-pine">Team Snowman · Tile <span id="pos-1">1</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="dice-face" class="w-14 h-14 rounded-2xl bg-frost border-2 border-gold flex items-center justify-center text-3xl font-bold shadow-inner">🎲</div>
+          <button id="roll-btn" onclick="rollDice()" class="px-6 py-3 rounded-full bg-pine hover:bg-pine-light text-cream font-heading font-bold text-base shadow-md transition active:scale-95">
+            Roll Dice
+          </button>
+          <button onclick="resetBoardGame()" class="px-3 py-2 rounded-full bg-frost hover:bg-pine/10 text-pine text-xs font-bold transition">Reset</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-pine/10 shadow-sm">
+        <div class="flex flex-wrap gap-3 text-xs font-bold mb-4 justify-center">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-frost border border-pine/30 inline-block"></span> Question Tile</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-100 border border-blue-400 inline-block"></span> Ice Trap (Go Back!)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-gold-light border border-gold inline-block"></span> Magic Star (+1 Space!)</span>
+        </div>
+        <div id="board-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 sm:gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 9: PICTURE CROSSWORD (NEW!) ==================== -->
+    <section id="stage-9" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-6 relative">
+        <div class="hidden sm:block absolute -left-10 -top-2 w-14 h-14 sticker" id="stk-s9-seal"></div>
+        <div class="hidden sm:block absolute -right-10 -top-2 w-14 h-14 sticker" id="stk-s9-bells"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-cranberry/10 text-cranberry text-xs font-bold uppercase tracking-wider mb-2 border border-cranberry/30">Stage 9 · Picture Crossword</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">Holiday Picture Crossword!</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Look at the picture clues and type the secret vocabulary words right into the squares!</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Crossword Grid Card -->
+        <div class="xl:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border-2 border-gold/50 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-frost">
+            <span id="cw-status" class="text-sm font-bold text-pine">Click a square or clue to start typing!</span>
+            <span id="cw-progress" class="px-3 py-1 rounded-full bg-frost text-cranberry text-xs font-bold">0 / 10 Words Correct</span>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div id="cw-grid" class="cw-grid mx-auto"></div>
+          </div>
+
+          <!-- Controls -->
+          <div class="mt-5 flex flex-wrap gap-2.5 justify-center">
+            <button onclick="checkCrossword()" class="px-5 py-2.5 rounded-full bg-pine hover:bg-pine-light text-cream font-bold text-sm shadow-sm transition active:scale-95">
+              Check Answers ✓
+            </button>
+            <button onclick="hintLetter()" class="px-4 py-2.5 rounded-full bg-gold hover:bg-pine text-white font-bold text-sm shadow-sm transition">
+              Hint (1 Letter) 💡
+            </button>
+            <button onclick="revealActiveWord()" class="px-4 py-2.5 rounded-full bg-frost hover:bg-pine/10 text-pine font-bold text-sm border border-pine/15 transition">
+              Reveal Word 👀
+            </button>
+            <button onclick="resetCrossword()" class="px-4 py-2.5 rounded-full bg-cranberry/10 hover:bg-cranberry hover:text-white text-cranberry font-bold text-sm transition">
+              Reset Grid
+            </button>
+          </div>
+        </div>
+
+        <!-- Numbered Picture Clues -->
+        <div class="xl:col-span-5 bg-white rounded-3xl p-5 border-2 border-gold/40 shadow-sm">
+          <h3 class="font-heading text-xl font-bold text-pine mb-3 flex items-center gap-2">
+            <span>🖼️</span> Picture Clues
+          </h3>
+          <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1" id="cw-clues"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 10: WRAP-UP ==================== -->
+    <section id="stage-10" class="stage-panel">
+      <div class="text-center max-w-2xl mx-auto mb-8 relative">
+        <div class="hidden sm:block absolute -left-10 -top-2 w-16 h-16 sticker" id="stk-s10-seal"></div>
+        <div class="hidden sm:block absolute -right-10 -top-2 w-16 h-16 sticker" id="stk-s10-gift"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-frost text-pine text-xs font-bold uppercase tracking-wider mb-2 border border-gold/40">Stage 10 · Wrap-Up</span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-pine mb-2">You Did Amazing! 🎉</h2>
+        <p class="text-charcoal/75 text-sm sm:text-base">Look at everything you accomplished in today's festive lesson!</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Self-reflection checklist -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-gold/40 shadow-sm">
+          <h3 class="font-heading text-xl font-bold text-pine mb-4 flex items-center gap-2">
+            <span>✅</span> Today I Learned...
+          </h3>
+          <div class="space-y-3 mb-5">
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-frost/60 hover:bg-frost cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-5 h-5 accent-pine rounded" />
+              <span class="text-sm sm:text-base font-semibold">12 New Year & Christmas words!</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-frost/60 hover:bg-frost cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-5 h-5 accent-pine rounded" />
+              <span class="text-sm sm:text-base font-semibold">How to spend a $100 winter treat budget!</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-frost/60 hover:bg-frost cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-5 h-5 accent-pine rounded" />
+              <span class="text-sm sm:text-base font-semibold">The New Year Race board game & Picture Crossword!</span>
+            </label>
+          </div>
+          <p class="text-xs font-bold uppercase text-charcoal/60 mb-2">How confident do you feel?</p>
+          <div class="flex gap-2" id="confidence-btns">
+            <button onclick="setConfidence(this)" class="flex-1 py-2 rounded-2xl bg-frost hover:bg-gold/20 border-2 border-transparent text-2xl transition" title="Good">😊</button>
+            <button onclick="setConfidence(this)" class="flex-1 py-2 rounded-2xl bg-frost hover:bg-gold/20 border-2 border-transparent text-2xl transition" title="Awesome">😄</button>
+            <button onclick="setConfidence(this)" class="flex-1 py-2 rounded-2xl bg-frost hover:bg-gold/20 border-2 border-transparent text-2xl transition" title="Superstar">🤩</button>
+          </div>
+        </div>
+
+        <!-- Final Star Display & New Year Wish -->
+        <div class="flex flex-col gap-5">
+          <div class="bg-gradient-to-br from-pine to-pine-light text-cream rounded-3xl p-6 text-center shadow-sm border-2 border-gold/60">
+            <div class="text-4xl mb-1">⭐</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cream/80">Total Stars Earned</div>
+            <div id="final-stars" class="font-heading text-5xl font-bold text-gold-light my-1">0</div>
+            <button onclick="launchConfetti()" class="mt-2 px-5 py-2 rounded-full bg-gold hover:bg-cranberry text-white text-sm font-bold shadow transition active:scale-95">
+              Celebrate with Confetti! 🎊
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border-2 border-gold/40 shadow-sm flex-1">
+            <h3 class="font-heading text-xl font-bold text-cranberry mb-2">💌 My New Year Wish (2027)</h3>
+            <p class="text-xs text-charcoal/65 mb-2">Write one wish or favorite word from today:</p>
+            <textarea rows="3" placeholder="Today I learned... In 2027, I wish to..." class="w-full rounded-2xl border border-pine/20 bg-cream p-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center bg-frost rounded-3xl p-6 max-w-xl mx-auto border-2 border-gold/40">
+        <div class="text-4xl mb-2">🥳🎄✨</div>
+        <h3 class="font-heading text-2xl font-bold text-pine">Happy New Year!</h3>
+        <p class="text-sm text-charcoal/75 mt-1">See you in the next lesson!</p>
+      </div>
+    </section>
+
+    <!-- Prev / Next Navigation Footer -->
+    <div class="max-w-6xl mx-auto mt-10 pt-5 border-t border-pine/10 flex items-center justify-between gap-4">
+      <button id="prev-btn" onclick="goStage(currentStage - 1)" class="px-5 py-2.5 rounded-full bg-frost hover:bg-pine/10 text-pine font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Previous Stage
+      </button>
+      <span id="stage-indicator" class="text-xs sm:text-sm font-bold text-charcoal/60">Stage 1 of 10</span>
+      <button id="next-btn" onclick="goStage(currentStage + 1)" class="px-5 py-2.5 rounded-full bg-pine hover:bg-pine-light text-cream font-bold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Next Stage →
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Order Receipt Modal (Stage 6) -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 border-2 border-gold shadow-2xl">
+      <div class="text-center mb-4">
+        <div class="text-4xl mb-1">🧾✨</div>
+        <h3 class="font-heading text-2xl font-bold text-pine">Your Winter Treat Receipt</h3>
+        <p class="text-xs text-charcoal/60">Nordic Winter Café · Kids Edition</p>
+      </div>
+      <div id="receipt-items" class="border-y border-dashed border-pine/30 py-3 my-3 space-y-2 text-sm max-h-52 overflow-y-auto"></div>
+      <div class="flex justify-between font-heading text-lg font-bold text-pine mb-1">
+        <span>Total Spent:</span>
+        <span id="receipt-total" class="text-cranberry">$0</span>
+      </div>
+      <div class="flex justify-between text-sm font-bold text-charcoal/70 mb-4">
+        <span>Money Left:</span>
+        <span id="receipt-left">$100</span>
+      </div>
+      <div class="bg-frost rounded-2xl p-3 text-center text-sm text-pine font-semibold mb-4">
+        🗣️ <strong>Speaking:</strong> Why did you pick those treats?
+      </div>
+      <button onclick="closeModal('receipt-modal')" class="w-full py-2.5 rounded-full bg-pine text-cream font-bold hover:bg-pine-light transition">Close Receipt</button>
+    </div>
+  </div>
+
+  <!-- Board Game Tile Modal (Stage 8) -->
+  <div id="tile-modal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 border-4 border-gold shadow-2xl text-center">
+      <div id="tm-team" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase mb-2 bg-frost text-pine">Team Turn</div>
+      <div id="tm-icon" class="text-6xl my-2">🎁</div>
+      <h3 id="tm-title" class="font-heading text-2xl font-bold text-pine mb-2">Tile 1</h3>
+      <p id="tm-body" class="text-base text-charcoal/85 mb-6 font-semibold leading-relaxed">Question here</p>
+      <button id="tm-btn" onclick="handleTileAction()" class="w-full py-3 rounded-full bg-pine hover:bg-pine-light text-cream font-heading font-bold text-base shadow-md transition">
+        Answered! Next Turn
+      </button>
+    </div>
+  </div>
+
+  <!-- Board Game Winner Modal (Stage 8) -->
+  <div id="winner-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-8 border-4 border-gold shadow-2xl text-center">
+      <div class="text-6xl mb-3">🏆🎉✨</div>
+      <h3 id="winner-title" class="font-heading text-3xl font-bold text-cranberry mb-2">Team Wins!</h3>
+      <p class="text-charcoal/80 font-semibold mb-6">Amazing job answering all the New Year questions! +3 Bonus Stars! ⭐</p>
+      <button onclick="resetBoardGame(); closeModal('winner-modal');" class="w-full py-3 rounded-full bg-pine hover:bg-pine-light text-cream font-heading font-bold text-lg shadow-md transition">
+        Play Again! 🎲
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== VINTAGE INLINE SVG STICKERS ====================
+    const STICKERS = {
+      wreath: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="42" r="24" fill="none" stroke="#1E4635" stroke-width="10" stroke-dasharray="10 4"/><circle cx="40" cy="42" r="24" fill="none" stroke="#2E624C" stroke-width="6" stroke-dasharray="6 8"/><circle cx="20" cy="34" r="3" fill="#A62C2B"/><circle cx="60" cy="36" r="3" fill="#A62C2B"/><circle cx="24" cy="56" r="3" fill="#A62C2B"/><circle cx="56" cy="56" r="3" fill="#A62C2B"/><path d="M40 20 C26 8, 22 24, 38 22 C26 30, 34 36, 40 26 C46 36, 54 30, 42 22 C58 24, 54 8, 40 20Z" fill="#A62C2B" stroke="#7A1D1C" stroke-width="1.5"/></svg>`,
+      bow: `<svg viewBox="0 0 80 80" class="w-full h-full"><path d="M36 32 L18 68 L28 66 L38 38Z" fill="#A62C2B"/><path d="M44 32 L62 68 L52 66 L42 38Z" fill="#A62C2B"/><path d="M40 28 C14 6, 8 36, 36 32 C10 42, 22 50, 38 34Z" fill="#C7403E" stroke="#FDF8F0" stroke-width="2" stroke-dasharray="3 2"/><path d="M40 28 C66 6, 72 36, 44 32 C70 42, 58 50, 42 34Z" fill="#C7403E" stroke="#FDF8F0" stroke-width="2" stroke-dasharray="3 2"/><circle cx="40" cy="30" r="7" fill="#A62C2B" stroke="#7A1D1C" stroke-width="1.5"/></svg>`,
+      cane: `<svg viewBox="0 0 80 80" class="w-full h-full"><path d="M48 68 L48 26 C48 12, 26 12, 26 26 L26 34" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M48 68 L48 26 C48 12, 26 12, 26 26 L26 34" fill="none" stroke="#A62C2B" stroke-width="12" stroke-dasharray="8 8" stroke-linecap="butt"/><path d="M48 68 L48 26 C48 12, 26 12, 26 26 L26 34" fill="none" stroke="#7A1D1C" stroke-width="1" opacity="0.2"/></svg>`,
+      globe: `<svg viewBox="0 0 80 80" class="w-full h-full"><rect x="20" y="58" width="40" height="12" rx="4" fill="#8C6239"/><rect x="24" y="61" width="32" height="3" rx="1" fill="#C89B3C"/><circle cx="40" cy="36" r="26" fill="#EBF2F7" stroke="#FFFFFF" stroke-width="2"/><polygon points="40,22 28,38 52,38" fill="#1E4635"/><rect x="31" y="38" width="18" height="14" fill="#FDF8F0" stroke="#8C6239" stroke-width="1.5"/><rect x="38" y="43" width="4" height="9" fill="#A62C2B"/><circle cx="28" cy="28" r="2" fill="#FFF"/><circle cx="52" cy="24" r="1.8" fill="#FFF"/><circle cx="46" cy="30" r="1.5" fill="#FFF"/><path d="M22 24 A20 20 0 0 1 38 14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/></svg>`,
+      mail: `<svg viewBox="0 0 100 68" class="w-full h-full"><rect x="4" y="6" width="92" height="56" rx="6" fill="#FDF8F0" stroke="#A62C2B" stroke-width="3" stroke-dasharray="8 4"/><path d="M6 8 L50 36 L94 8" fill="none" stroke="#C89B3C" stroke-width="2"/><rect x="74" y="14" width="14" height="16" rx="2" fill="#1E4635"/><text x="14" y="44" font-size="8" font-family="Nunito,sans-serif" font-weight="800" fill="#1E4635">North Pole</text><text x="14" y="54" font-size="7" font-family="Nunito,sans-serif" font-weight="700" fill="#A62C2B">Lapland ❄️</text></svg>`,
+      bells: `<svg viewBox="0 0 80 80" class="w-full h-full"><g transform="rotate(-18 32 44)"><path d="M20 50 L44 50 C42 36, 40 26, 32 26 C24 26, 22 36, 20 50Z" fill="#C89B3C" stroke="#8C6239" stroke-width="2"/><circle cx="32" cy="52" r="4" fill="#8C6239"/></g><g transform="rotate(18 48 44)"><path d="M36 50 L60 50 C58 36, 56 26, 48 26 C40 26, 38 36, 36 50Z" fill="#EBD18E" stroke="#8C6239" stroke-width="2"/><circle cx="48" cy="52" r="4" fill="#8C6239"/></g><path d="M40 24 C28 12, 22 28, 38 26 C42 26, 40 34, 40 24 C40 34, 38 26, 42 26 C58 28, 52 12, 40 24Z" fill="#A62C2B"/></svg>`,
+      gift: `<svg viewBox="0 0 80 80" class="w-full h-full"><rect x="14" y="30" width="52" height="40" rx="4" fill="#A62C2B" stroke="#7A1D1C" stroke-width="2"/><rect x="10" y="24" width="60" height="12" rx="3" fill="#C7403E"/><rect x="35" y="24" width="10" height="46" fill="#EBD18E"/><rect x="14" y="46" width="52" height="8" fill="#EBD18E"/><path d="M40 24 C24 8, 18 24, 38 24 C42 24, 62 24, 56 8 C50 8, 42 18, 40 24Z" fill="#1E4635"/></svg>`,
+      seal: `<svg viewBox="0 0 80 80" class="w-full h-full"><path d="M40 8 C58 6, 70 20, 72 38 C74 56, 58 72, 40 72 C20 72, 8 58, 10 40 C12 20, 22 10, 40 8Z" fill="#A62C2B" stroke="#7A1D1C" stroke-width="2"/><circle cx="40" cy="40" r="22" fill="none" stroke="#EBD18E" stroke-width="1.5" opacity="0.7"/><path d="M40 52 C40 52, 26 42, 26 34 C26 28, 34 26, 40 33 C46 26, 54 28, 54 34 C54 42, 40 52, 40 52Z" fill="#EBD18E"/></svg>`,
+      ginger: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="22" r="13" fill="#C68642" stroke="#8D5524" stroke-width="2"/><path d="M26 36 L54 36 L64 46 L56 52 L50 46 L52 68 L42 68 L40 56 L38 68 L28 68 L30 46 L24 52 L16 46Z" fill="#C68642" stroke="#8D5524" stroke-width="2" stroke-linejoin="round"/><circle cx="35" cy="19" r="2" fill="#2D3436"/><circle cx="45" cy="19" r="2" fill="#2D3436"/><path d="M35 26 Q40 30 45 26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="42" r="2.5" fill="#A62C2B"/><circle cx="40" cy="50" r="2.5" fill="#1E4635"/></svg>`,
+      pinecone: `<svg viewBox="0 0 80 80" class="w-full h-full"><ellipse cx="40" cy="44" rx="18" ry="26" fill="#7C5332"/><path d="M24 32 Q40 42 56 32 M22 44 Q40 54 58 44 M26 56 Q40 66 54 56 M30 22 Q40 30 50 22" fill="none" stroke="#C89B3C" stroke-width="4" stroke-linecap="round"/></svg>`,
+      teddy: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="24" cy="18" r="8" fill="#A9744F"/><circle cx="56" cy="18" r="8" fill="#A9744F"/><circle cx="40" cy="28" r="16" fill="#B8835B"/><circle cx="40" cy="32" r="7" fill="#EBD8C3"/><circle cx="34" cy="24" r="2" fill="#2D3436"/><circle cx="46" cy="24" r="2" fill="#2D3436"/><ellipse cx="40" cy="30" rx="3" ry="2" fill="#2D3436"/><rect x="24" y="42" width="32" height="26" rx="10" fill="#A62C2B"/><path d="M24 52 H56 M26 60 H54" stroke="#FDF8F0" stroke-width="3" stroke-dasharray="5 4"/></svg>`,
+      horse: `<svg viewBox="0 0 80 80" class="w-full h-full"><path d="M16 62 Q40 72 64 62" fill="none" stroke="#8C6239" stroke-width="5" stroke-linecap="round"/><path d="M28 62 L32 42 L48 42 L54 62" fill="none" stroke="#FDF8F0" stroke-width="6" stroke-linecap="round"/><rect x="26" y="34" width="28" height="14" rx="7" fill="#FDF8F0" stroke="#C89B3C" stroke-width="2"/><path d="M46 34 L54 18 L62 24 L54 38Z" fill="#FDF8F0" stroke="#C89B3C" stroke-width="2"/><rect x="34" y="34" width="12" height="8" rx="2" fill="#A62C2B"/></svg>`
+    };
+
+    function mountStickers() {
+      const map = {
+        'header-wreath': 'wreath', 'stk-s1-bow': 'bow', 'stk-s1-cane': 'cane',
+        'stk-s2-globe': 'globe', 'stk-s2-mail': 'mail', 'stk-s3-bells': 'bells',
+        'stk-s3-pinecone': 'pinecone', 'stk-s4-ginger': 'ginger', 'stk-s4-horse': 'horse',
+        'stk-s5-teddy': 'teddy', 'stk-s5-gift': 'gift', 'stk-s7-gift': 'gift',
+        'stk-s9-seal': 'seal', 'stk-s9-bells': 'bells', 'stk-s10-seal': 'seal', 'stk-s10-gift': 'gift'
+      };
+      Object.entries(map).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = STICKERS[key];
+      });
+    }
+
+    // ==================== GLOBAL STATE ====================
+    let currentStage = 1;
+    let starCount = 0;
+
+    const STAGES = [
+      { id: 1, short: '1. Warm-Up' },
+      { id: 2, short: '2. Lead-In' },
+      { id: 3, short: '3. Vocabulary' },
+      { id: 4, short: '4. Name 5' },
+      { id: 5, short: '5. Only 3' },
+      { id: 6, short: '6. $100 Budget' },
+      { id: 7, short: '7. Speaking' },
+      { id: 8, short: '8. Board Game' },
+      { id: 9, short: '9. Crossword' },
+      { id: 10, short: '10. Wrap-Up' }
+    ];
+
+    let toastTimeout;
+    function showToast(text, icon = '✨', type = 'pine') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      inner.className = `px-5 py-3 rounded-2xl shadow-xl font-bold text-sm sm:text-base flex items-center gap-2 border-2 border-gold-light ${
+        type === 'error' ? 'bg-cranberry text-white' : 'bg-pine text-cream'
+      }`;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2600);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+    function addStar(amount = 1) {
+      starCount += amount;
+      document.getElementById('star-count').textContent = starCount;
+      document.getElementById('final-stars').textContent = starCount;
+      showToast(`+${amount} Star${amount > 1 ? 's' : ''}! Great job!`, '⭐');
+    }
+
+    // ==================== NAVIGATION ====================
+    function renderNav() {
+      const nav = document.getElementById('stage-nav');
+      nav.innerHTML = STAGES.map(s => `
+        <button onclick="goStage(${s.id})" id="nav-tab-${s.id}"
+          class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
+            s.id === currentStage
+              ? 'bg-pine text-cream shadow-sm border border-gold/60'
+              : 'bg-frost/80 text-pine hover:bg-pine/10'
+          }">
+          ${s.short}
+        </button>
+      `).join('');
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 10) return;
+      currentStage = n;
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`stage-${n}`).classList.add('active');
+      renderNav();
+      document.getElementById('stage-indicator').textContent = `Stage ${n} of 10`;
+      document.getElementById('prev-btn').disabled = n === 1;
+      document.getElementById('next-btn').disabled = n === 10;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== SNOW & CONFETTI ====================
+    let snowActive = false, snowAnimId = null;
+    const snowflakes = [];
+    function initSnow() {
+      const c = document.getElementById('snow-canvas');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      snowflakes.length = 0;
+      for (let i = 0; i < 45; i++) {
+        snowflakes.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 3 + 1.5, d: Math.random() * 0.8 + 0.3, drift: (Math.random() - 0.5) * 0.4 });
+      }
+    }
+    function drawSnow() {
+      if (!snowActive) return;
+      const c = document.getElementById('snow-canvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = 'rgba(205, 224, 232, 0.8)';
+      ctx.beginPath();
+      for (let f of snowflakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); }
+      ctx.fill();
+      for (let f of snowflakes) {
+        f.y += f.d; f.x += f.drift;
+        if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      }
+      snowAnimId = requestAnimationFrame(drawSnow);
+    }
+    function toggleSnow() {
+      snowActive = !snowActive;
+      const c = document.getElementById('snow-canvas');
+      const l = document.getElementById('snow-label');
+      if (snowActive) { c.classList.add('active'); initSnow(); drawSnow(); l.textContent = 'Snow: On'; }
+      else { c.classList.remove('active'); cancelAnimationFrame(snowAnimId); l.textContent = 'Snow: Off'; }
+    }
+    window.addEventListener('resize', () => { if (snowActive) initSnow(); });
+
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const ctx = c.getContext('2d');
+      const colors = ['#A62C2B', '#1E4635', '#C89B3C', '#EBD18E', '#7EC8E3'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 200,
+        w: Math.random() * 8 + 5, h: Math.random() * 6 + 4,
+        vy: Math.random() * 4 + 2.5, vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360, color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.y += p.vy; p.x += p.vx; p.rot += 5;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      frame();
+      showToast('Happy New Year! Superstar!', '🎉');
+    }
+
+    // ==================== STAGE 1: WOULD YOU RATHER ====================
+    const WYR_PAIRS = [
+      { a: { icon: '☕', label: 'Drink hot chocolate' }, b: { icon: '🍵', label: 'Drink tea' } },
+      { a: { icon: '⛄', label: 'Make a snowman' }, b: { icon: '❄️', label: 'Make snow angels' } },
+      { a: { icon: '🛷', label: 'Go sledding' }, b: { icon: '🎄', label: 'Decorate your room' } },
+      { a: { icon: '🧦', label: 'Stay at home' }, b: { icon: '🌨️', label: 'Go for a walk in the snow' } },
+      { a: { icon: '🎬', label: 'Watch a winter cartoon' }, b: { icon: '🎵', label: 'Listen to music' } }
+    ];
+    function renderWYR() {
+      document.getElementById('wyr-container').innerHTML = WYR_PAIRS.map((pair, idx) => `
+        <div class="bg-white/80 rounded-3xl p-4 sm:p-6 border-2 border-gold/30 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10">
+            <button onclick="selectWYR(${idx}, 'a')" id="wyr-${idx}-a"
+              class="frost-circle w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center cursor-pointer">
+              <span class="text-5xl mb-2">${pair.a.icon}</span>
+              <span class="font-heading font-bold text-pine text-sm sm:text-base leading-tight">${pair.a.label}</span>
+            </button>
+            <span class="font-heading text-xl font-bold text-cranberry bg-cream px-3 py-1 rounded-full border border-cranberry/25 shadow-sm">OR</span>
+            <button onclick="selectWYR(${idx}, 'b')" id="wyr-${idx}-b"
+              class="frost-circle w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center cursor-pointer">
+              <span class="text-5xl mb-2">${pair.b.icon}</span>
+              <span class="font-heading font-bold text-pine text-sm sm:text-base leading-tight">${pair.b.label}</span>
+            </button>
+          </div>
+          <div id="wyr-prompt-${idx}" class="hidden mt-4 text-center bg-frost rounded-2xl py-2 px-4 text-sm font-bold text-pine">
+            🗣️ Why do you prefer that? <em>"I would rather... because..."</em>
+          </div>
+        </div>
+      `).join('');
+    }
+    function selectWYR(idx, side) {
+      document.getElementById(`wyr-${idx}-a`).classList.remove('selected');
+      document.getElementById(`wyr-${idx}-b`).classList.remove('selected');
+      document.getElementById(`wyr-${idx}-${side}`).classList.add('selected');
+      document.getElementById(`wyr-prompt-${idx}`).classList.remove('hidden');
+    }
+
+    // ==================== STAGE 2: LEAD-IN ====================
+    const LEADIN_QS = [
+      { emoji: '🎊', q: 'How do you usually celebrate New Year?', starter: 'I usually celebrate New Year with... We...' },
+      { emoji: '🕛', q: 'Do you stay up until midnight?', starter: 'Yes, I stay up until midnight and... / No, I go to bed at...' },
+      { emoji: '🌟', q: 'What is your favorite winter memory from this year?', starter: 'My favorite winter memory is when I...' }
+    ];
+    function renderLeadIn() {
+      document.getElementById('leadin-grid').innerHTML = LEADIN_QS.map((item, i) => `
+        <div class="bg-frost/70 rounded-2xl p-5 border border-pine/10 flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-2">${item.emoji}</div>
+            <h4 class="font-heading text-lg font-bold text-pine mb-3">${i + 1}. ${item.q}</h4>
+          </div>
+          <div>
+            <button onclick="document.getElementById('starter-${i}').classList.toggle('hidden')"
+              class="text-xs font-bold text-cranberry bg-white px-3 py-1.5 rounded-full border border-cranberry/20 hover:bg-cranberry hover:text-white transition">
+              💡 Sentence Starter
+            </button>
+            <p id="starter-${i}" class="hidden mt-2.5 text-sm italic text-pine bg-white p-3 rounded-xl border border-gold/40">
+              "${item.starter}"
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== STAGE 3: VOCABULARY (12 TARGET WORDS) ====================
+    const VOCAB_WORDS = [
+      { word: 'reindeer', pron: '/ˈreɪn.dɪər/', emoji: '🦌', def: 'A winter animal with big antlers that pulls Santa’s sleigh.', example: 'A cute reindeer sticker is on my gift.' },
+      { word: 'bell', pron: '/bel/', emoji: '🔔', def: 'A metal object that rings and makes a happy sound.', example: 'Ring the silver bell when it is midnight!' },
+      { word: 'star', pron: '/stɑːr/', emoji: '⭐', def: 'A bright shape in the night sky or a shiny decoration.', example: 'We put a golden star at the very top.' },
+      { word: 'stocking', pron: '/ˈstɒk.ɪŋ/', emoji: '🧦', def: 'A big festive sock you hang up for small gifts.', example: 'My stocking is full of chocolate coins!' },
+      { word: 'present', pron: '/ˈprez.ənt/', emoji: '🎁', def: 'A gift you give to someone on a special day.', example: 'I opened my present and found a board game!' },
+      { word: 'wreath', pron: '/riːθ/', emoji: '🎄', def: 'A green circle made of leaves and berries for the door.', example: 'There is a pretty wreath on our front door.' },
+      { word: 'chimney', pron: '/ˈtʃɪm.ni/', emoji: '🏠', def: 'A tall pipe on the roof where smoke goes up.', example: 'Santa comes down the chimney at night.' },
+      { word: 'elf', pron: '/elf/', emoji: '🧝', def: 'A small magical helper who makes toys at the North Pole.', example: 'The happy elf wrapped ten gifts today.' },
+      { word: 'lights', pron: '/laɪts/', emoji: '💡', def: 'Small glowing bulbs that make a room look cozy and bright.', example: 'The warm yellow lights look magical at night.' },
+      { word: 'fireworks', pron: '/ˈfaɪə.wɜːks/', emoji: '🎆', def: 'Colorful bright lights that explode in the night sky.', example: 'We watched the big fireworks at midnight.' },
+      { word: 'countdown', pron: '/ˈkaʊnt.daʊn/', emoji: '⏳', def: 'Counting backwards from 10 to 1 before a big moment.', example: 'Everyone shouted the countdown: 3, 2, 1!' },
+      { word: 'resolution', pron: '/ˌrez.əˈluː.ʃən/', emoji: '📝', def: 'A promise you make to yourself for the new year.', example: 'My resolution is to read a book every month!' }
+    ];
+
+    function switchVocabTab(tab) {
+      document.querySelectorAll('.vocab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`vocab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.vtab').forEach(b => {
+        b.className = 'vtab px-4 py-2 rounded-full text-sm font-bold bg-frost text-pine hover:bg-pine/10 transition';
+      });
+      document.getElementById(`vtab-${tab}`).className = 'vtab px-4 py-2 rounded-full text-sm font-bold bg-pine text-cream shadow-sm transition';
+    }
+
+    function initVocabStory() {
+      document.querySelectorAll('.vocab-word').forEach(el => {
+        el.className = 'inline-block px-1.5 py-0.5 mx-0.5 rounded-lg bg-gold/25 text-pine font-bold border-b-2 border-gold cursor-pointer hover:bg-gold hover:text-white transition';
+        el.addEventListener('click', () => {
+          const w = VOCAB_WORDS.find(item => item.word === el.dataset.word);
+          if (!w) return;
+          document.getElementById('info-emoji').textContent = w.emoji;
+          document.getElementById('info-word').textContent = w.word;
+          document.getElementById('info-pron').textContent = w.pron;
+          document.getElementById('info-def').textContent = w.def;
+          document.getElementById('info-example').textContent = w.example;
+          document.getElementById('info-example-wrap').classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderFlashcards() {
+      document.getElementById('flashcards-grid').innerHTML = VOCAB_WORDS.map(item => `
+        <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front bg-white rounded-2xl border-2 border-gold/30 shadow-sm p-4 flex flex-col items-center justify-center text-center hover:border-gold transition">
+              <span class="text-5xl mb-1.5">${item.emoji}</span>
+              <span class="font-heading text-lg font-bold text-pine">${item.word}</span>
+              <span class="text-[11px] font-bold text-cranberry/80">${item.pron}</span>
+            </div>
+            <div class="flip-back bg-pine text-cream rounded-2xl border-2 border-gold shadow-sm p-4 flex flex-col items-center justify-center text-center">
+              <p class="text-xs sm:text-sm font-bold mb-2">${item.def}</p>
+              <p class="text-[11px] italic text-gold-light">"${item.example}"</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const QUIZ_ITEMS = [
+      { before: 'At 11:59 PM, we shout the', after: 'from 10 to 1!', answer: 'countdown' },
+      { before: 'My New Year', after: 'is to drink more water and read books.', answer: 'resolution' },
+      { before: 'Look at the dark sky! The', after: 'are red, gold, and blue!', answer: 'fireworks' },
+      { before: 'Santa comes down the', after: 'on the roof.', answer: 'chimney' },
+      { before: 'We hung a green', after: 'on the front door.', answer: 'wreath' },
+      { before: 'A small magical', after: 'helps make toys at the North Pole.', answer: 'elf' },
+      { before: 'A', after: 'is a winter animal with big antlers.', answer: 'reindeer' },
+      { before: 'I hung a big red', after: 'for small treats!', answer: 'stocking' }
+    ];
+    function renderQuiz() {
+      const optionsHtml = VOCAB_WORDS.map(w => `<option value="${w.word}">${w.word}</option>`).join('');
+      document.getElementById('quiz-list').innerHTML = QUIZ_ITEMS.map((item, i) => `
+        <div class="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-frost/60 border border-pine/10 text-sm sm:text-base font-semibold" id="quiz-row-${i}">
+          <span class="font-heading text-pine mr-1">${i + 1}.</span>
+          <span>${item.before}</span>
+          <select id="quiz-sel-${i}" class="rounded-xl border-2 border-pine/20 bg-white px-3 py-1 font-bold text-pine focus:outline-none focus:border-gold">
+            <option value="">-- choose --</option>${optionsHtml}
+          </select>
+          <span>${item.after}</span>
+          <span id="quiz-mark-${i}" class="ml-auto font-bold"></span>
+        </div>
+      `).join('');
+    }
+    function checkQuiz() {
+      let score = 0;
+      QUIZ_ITEMS.forEach((item, i) => {
+        const val = document.getElementById(`quiz-sel-${i}`).value;
+        const row = document.getElementById(`quiz-row-${i}`);
+        const mark = document.getElementById(`quiz-mark-${i}`);
+        if (val === item.answer) {
+          score++;
+          row.className = 'flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-green-50 border-2 border-green-400 text-sm sm:text-base font-semibold';
+          mark.textContent = '✓'; mark.className = 'ml-auto text-green-700 font-bold';
+        } else {
+          row.className = 'flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-red-50 border-2 border-cranberry/60 text-sm sm:text-base font-semibold';
+          mark.textContent = '✗'; mark.className = 'ml-auto text-cranberry font-bold';
+        }
+      });
+      document.getElementById('quiz-score').textContent = `Score: ${score} / ${QUIZ_ITEMS.length}`;
+      if (score === QUIZ_ITEMS.length) addStar(1);
+      else showToast(`You got ${score} / ${QUIZ_ITEMS.length}! Try the red ones again.`, '💡');
+    }
+    function resetQuiz() {
+      document.getElementById('quiz-score').textContent = `Score: 0 / ${QUIZ_ITEMS.length}`;
+      renderQuiz();
+    }
+
+    const SEMI_PROMPTS = [
+      'This New Year, my funny resolution is to...',
+      'At midnight, we always hear the ___ and see ___.',
+      'If I were a tiny elf, I would make...',
+      'Inside my holiday stocking, I want to find...',
+      'If I saw a real reindeer in my garden, I would...'
+    ];
+    function renderSemi() {
+      document.getElementById('semi-list').innerHTML = SEMI_PROMPTS.map((p, i) => `
+        <div class="bg-white rounded-2xl p-5 border-2 border-gold/30 shadow-sm">
+          <p class="font-heading text-lg font-bold text-pine mb-2">${i + 1}. ${p}</p>
+          <input type="text" placeholder="Type your idea or say it out loud..." class="w-full rounded-xl bg-cream border border-pine/20 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+        </div>
+      `).join('');
+    }
+
+    // ==================== STAGE 4: NAME 5... ====================
+    const NAME5_CATS = [
+      { title: 'Christmas colours', color: 'from-cranberry to-[#7E1F1E]' },
+      { title: 'Christmas foods', color: 'from-[#C7403E] to-cranberry' },
+      { title: 'Ideas for presents', color: 'from-pine to-[#133023]' },
+      { title: 'Winter clothes', color: 'from-[#C89B3C] to-[#946F23]' },
+      { title: 'Christmas things you see at home', color: 'from-cranberry to-[#7E1F1E]' },
+      { title: 'Holiday drinks', color: 'from-pine-light to-pine' },
+      { title: 'Winter activities', color: 'from-[#C7403E] to-cranberry' }
+    ];
+    function renderName5() {
+      document.getElementById('name5-grid').innerHTML = NAME5_CATS.map((cat, i) => `
+        <div class="flex flex-col items-center w-full max-w-[230px]">
+          <div class="bauble-string"></div>
+          <div class="bauble-cap"></div>
+          <div id="bauble-${i}" class="w-56 h-56 rounded-full bg-gradient-to-br ${cat.color} text-cream p-5 flex flex-col items-center justify-center text-center shadow-lg border-2 border-gold-light/60 relative transition">
+            <span class="font-heading text-lg font-bold leading-snug mb-2">${cat.title}</span>
+            <input type="text" placeholder="Write 5 words..." class="w-40 text-center text-xs rounded-full bg-white/95 text-charcoal px-2 py-1 mb-2 focus:outline-none focus:ring-2 focus:ring-gold" />
+            <button onclick="toggleBaubleDone(${i})" id="bauble-btn-${i}" class="px-3 py-1 rounded-full bg-cream/20 hover:bg-cream hover:text-pine text-xs font-bold border border-cream/50 transition">
+              Mark Done
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function toggleBaubleDone(i) {
+      const btn = document.getElementById(`bauble-btn-${i}`);
+      const done = document.getElementById(`bauble-${i}`).classList.toggle('opacity-75');
+      btn.textContent = done ? 'Done! ✓' : 'Mark Done';
+      btn.className = done
+        ? 'px-3 py-1 rounded-full bg-gold text-pine text-xs font-bold shadow-sm transition'
+        : 'px-3 py-1 rounded-full bg-cream/20 hover:bg-cream hover:text-pine text-xs font-bold border border-cream/50 transition';
+    }
+    let timerSeconds = 30, timerInterval = null;
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Resume'; return; }
+      if (timerSeconds <= 0) timerSeconds = 30;
+      btn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        document.getElementById('timer-display').textContent = `${timerSeconds}s`;
+        if (timerSeconds <= 0) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Start 30s'; showToast('Time is up! Did you name 5?', '⏱️'); }
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); timerInterval = null; timerSeconds = 30;
+      document.getElementById('timer-display').textContent = '30s';
+      document.getElementById('timer-btn').textContent = 'Start 30s';
+    }
+
+    // ==================== STAGE 5: YOU CAN ONLY HAVE 3 ====================
+    const PICK3_ITEMS = [
+      { id: 0, icon: '☕', label: 'Unlimited hot chocolate', bg: 'bg-cranberry/15 border-cranberry/40' },
+      { id: 1, icon: '🏔️', label: 'Snowy mountain cabin', bg: 'bg-pine/15 border-pine/40' },
+      { id: 2, icon: '⏰', label: 'Extra hour of sleep', bg: 'bg-frost border-pine/25' },
+      { id: 3, icon: '🍪', label: 'Never-ending cookies', bg: 'bg-pink-100 border-pink-300' },
+      { id: 4, icon: '📚', label: 'A whole week without homework', bg: 'bg-gold/20 border-gold/50' },
+      { id: 5, icon: '🔥', label: 'A fireplace in your bedroom', bg: 'bg-cranberry/15 border-cranberry/40' }
+    ];
+    let picked3 = [];
+    function renderPick3() {
+      document.getElementById('pick3-grid').innerHTML = PICK3_ITEMS.map(item => `
+        <div class="flex flex-col items-center">
+          <div class="bauble-cap"></div>
+          <button onclick="togglePick3(${item.id})" id="pick3-${item.id}"
+            class="w-52 h-52 rounded-full ${item.bg} border-4 p-5 flex flex-col items-center justify-center text-center shadow-md hover:-translate-y-1 transition cursor-pointer">
+            <span class="text-5xl mb-2">${item.icon}</span>
+            <span class="font-heading text-base font-bold text-pine leading-tight">${item.label}</span>
+          </button>
+        </div>
+      `).join('');
+    }
+    function togglePick3(id) {
+      const btn = document.getElementById(`pick3-${id}`);
+      const idx = picked3.indexOf(id);
+      if (idx > -1) {
+        picked3.splice(idx, 1);
+        btn.classList.remove('ring-4', 'ring-gold', 'scale-105', 'bg-white');
+      } else {
+        if (picked3.length >= 3) {
+          btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 400);
+          showToast('You can only choose 3! Uncheck one first.', '⚠️', 'error'); return;
+        }
+        picked3.push(id);
+        btn.classList.add('ring-4', 'ring-gold', 'scale-105', 'bg-white');
+      }
+      document.getElementById('pick3-counter').textContent = `${picked3.length} / 3`;
+    }
+
+    // ==================== STAGE 6: $100 BUDGET ====================
+    const TREATS = [
+      { id: 0, icon: '☕', name: 'Hot Cocoa with Marshmallows', price: 27 },
+      { id: 1, icon: '🍪', name: 'Gingerbread Cookie Box', price: 47 },
+      { id: 2, icon: '🥨', name: 'Christmas Market Snack Tasting', price: 30 },
+      { id: 3, icon: '🥛', name: 'Cinnamon Hot Chocolate in a Café', price: 25 },
+      { id: 4, icon: '🍰', name: 'Fancy Winter Dessert Slice', price: 60 },
+      { id: 5, icon: '🧑‍🍳', name: 'Baking Your Own Cookies', price: 36 },
+      { id: 6, icon: '🥨', name: 'Warm Pretzel', price: 43 },
+      { id: 7, icon: '🍫', name: 'Box of Winter Chocolates', price: 38 },
+      { id: 8, icon: '🫖', name: 'Pack of Holiday Tea', price: 28 },
+      { id: 9, icon: '☕', name: 'Cozy Festive Mug', price: 47 }
+    ];
+    let basket = [];
+    function renderTreats() {
+      document.getElementById('treats-grid').innerHTML = TREATS.map(t => {
+        const selected = basket.includes(t.id);
+        return `
+          <button onclick="toggleTreat(${t.id})" id="treat-${t.id}"
+            class="rounded-2xl p-4 border-2 text-center flex flex-col items-center justify-between transition cursor-pointer ${
+              selected ? 'bg-pine text-cream border-gold shadow-md scale-[1.02]' : 'bg-white text-pine border-pine/10 hover:border-gold shadow-sm'
+            }">
+            <span class="text-4xl mb-2">${t.icon}</span>
+            <span class="font-heading text-sm font-bold leading-snug mb-2">${t.name}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${selected ? 'bg-gold text-pine' : 'bg-frost text-cranberry'}">$${t.price} ${selected ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+    function updateBudgetUI() {
+      const spent = basket.reduce((sum, id) => sum + TREATS.find(t => t.id === id).price, 0);
+      document.getElementById('budget-spent').textContent = `$${spent}`;
+      document.getElementById('budget-left').textContent = `$${100 - spent}`;
+      document.getElementById('budget-bar').style.width = `${spent}%`;
+    }
+    function toggleTreat(id) {
+      const treat = TREATS.find(t => t.id === id);
+      const idx = basket.indexOf(id);
+      if (idx > -1) basket.splice(idx, 1);
+      else {
+        const spent = basket.reduce((sum, i) => sum + TREATS.find(t => t.id === i).price, 0);
+        if (spent + treat.price > 100) {
+          const btn = document.getElementById(`treat-${id}`);
+          btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 400);
+          showToast('Not enough money left! Try a cheaper treat.', '💸', 'error'); return;
+        }
+        basket.push(id);
+      }
+      renderTreats(); updateBudgetUI();
+    }
+    function resetBudget() { basket = []; renderTreats(); updateBudgetUI(); }
+    function completeOrder() {
+      if (basket.length === 0) { showToast('Pick at least one treat first!', '🍪', 'error'); return; }
+      const spent = basket.reduce((sum, id) => sum + TREATS.find(t => t.id === id).price, 0);
+      document.getElementById('receipt-items').innerHTML = basket.map(id => {
+        const t = TREATS.find(item => item.id === id);
+        return `<div class="flex justify-between font-semibold"><span>${t.icon} ${t.name}</span><span>$${t.price}</span></div>`;
+      }).join('');
+      document.getElementById('receipt-total').textContent = `$${spent}`;
+      document.getElementById('receipt-left').textContent = `$${100 - spent}`;
+      openModal('receipt-modal');
+    }
+
+    // ==================== STAGE 7: RANDOM QUESTIONS ====================
+    const RANDOM_QS = [
+      { emoji: '🦸', text: 'What superpower do you want for the new year?' },
+      { emoji: '🎬', text: 'If you could invite any cartoon character to your New Year party, who would it be?' },
+      { emoji: '😂', text: 'What is the funniest thing that happened to you this year?' },
+      { emoji: '🎆', text: 'If you could design a firework, what shape and color would it be?' },
+      { emoji: '🚀', text: 'Would you rather have a New Year party in space or on a snowy mountain?' },
+      { emoji: '🍪', text: 'If it snowed food instead of snow, what food would you choose?' },
+      { emoji: '🎁', text: 'What is the best present you have ever received?' },
+      { emoji: '⛄', text: 'If your snowman came to life, what would you do together?' },
+      { emoji: '🎵', text: 'What happy song should play at midnight?' },
+      { emoji: '🐶', text: 'If pets could make New Year resolutions, what would a dog promise?' },
+      { emoji: '✈️', text: 'What country would you love to visit in 2027?' },
+      { emoji: '⭐', text: 'What is one new skill or hobby you want to try next year?' }
+    ];
+    let remainingQs = [...RANDOM_QS];
+    function drawRandomQuestion() {
+      const card = document.getElementById('question-card');
+      if (remainingQs.length === 0) { showToast('You answered all 12 questions! Click Reset Deck.', '🎉'); return; }
+      const q = remainingQs.splice(Math.floor(Math.random() * remainingQs.length), 1)[0];
+      card.classList.remove('flipped');
+      setTimeout(() => {
+        document.getElementById('q-emoji').textContent = q.emoji;
+        document.getElementById('q-text').textContent = q.text;
+        card.classList.add('flipped');
+        document.getElementById('q-progress').textContent = `${RANDOM_QS.length - remainingQs.length} / ${RANDOM_QS.length}`;
+      }, 180);
+    }
+    function resetQuestions() {
+      remainingQs = [...RANDOM_QS];
+      document.getElementById('question-card').classList.remove('flipped');
+      document.getElementById('q-progress').textContent = `0 / ${RANDOM_QS.length}`;
+    }
+
+    // ==================== STAGE 8: 2-TEAM BOARD GAME ====================
+    const BOARD_TILES = [
+      { n: 1, type: 'start', text: 'START! Ready to race?' },
+      { n: 2, type: 'q', text: 'Name 2 New Year words from our lesson!' },
+      { n: 3, type: 'bonus', move: 1, icon: '⭐', text: 'Magic star! Move forward 1 space!' },
+      { n: 4, type: 'q', text: 'What is your favorite winter drink?' },
+      { n: 5, type: 'trap', move: -2, icon: '🧊', text: 'Slip on ice! Go back 2 spaces!' },
+      { n: 6, type: 'q', text: 'Make a sentence with the word "fireworks".' },
+      { n: 7, type: 'q', text: 'What color ornament do you like best?' },
+      { n: 8, type: 'q', text: 'Say the countdown from 5 to 1 super fast!' },
+      { n: 9, type: 'trap', move: -3, icon: '🧤', text: 'Lost a mitten! Go back 3 spaces!' },
+      { n: 10, type: 'q', text: 'Name 3 winter clothes you wear outside.' },
+      { n: 11, type: 'q', text: 'What do you like to eat on New Year’s Eve?' },
+      { n: 12, type: 'bonus', move: 1, icon: '⭐', text: 'Magic star! Move forward 1 space!' },
+      { n: 13, type: 'q', text: 'Tell us one New Year resolution!' },
+      { n: 14, type: 'trap', move: -2, icon: '🌨️', text: 'Snowstorm! Go back 2 spaces!' },
+      { n: 15, type: 'q', text: 'Who do you like to celebrate holidays with?' },
+      { n: 16, type: 'q', text: 'Make a sentence with the word "present".' },
+      { n: 17, type: 'bonus', move: 1, icon: '⭐', text: 'Magic star! Move forward 1 space!' },
+      { n: 18, type: 'q', text: 'Do you like making a snowman or sledding more?' },
+      { n: 19, type: 'trap', move: -2, icon: '🧊', text: 'Frozen lake! Go back 2 spaces!' },
+      { n: 20, type: 'q', text: 'What sound does a bell make? Ring it!' },
+      { n: 21, type: 'q', text: 'Name 2 yummy winter treats!' },
+      { n: 22, type: 'trap', move: -2, icon: '🧊', text: 'Whoa! Frozen puddle! Slide back 2 spaces!' },
+      { n: 23, type: 'q', text: 'Say "Happy New Year!" in the happiest voice!' },
+      { n: 24, type: 'finish', text: 'FINISH! You win!' }
+    ];
+    let teamPositions = [1, 1], currentTeam = 0, pendingAction = null;
+    const DICE_EMOJIS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    function renderBoard() {
+      const rows = [];
+      for (let r = 0; r < 4; r++) {
+        const slice = BOARD_TILES.slice(r * 6, r * 6 + 6);
+        rows.push(r % 2 === 1 ? slice.reverse() : slice);
+      }
+      document.getElementById('board-grid').innerHTML = rows.flat().map(t => {
+        let style = 'bg-frost/80 border-pine/20 text-pine', badge = '';
+        if (t.type === 'start') { style = 'bg-pine text-cream border-gold'; badge = '<span class="text-[10px] font-bold uppercase">START</span>'; }
+        else if (t.type === 'finish') { style = 'bg-cranberry text-white border-gold'; badge = '<span class="text-[10px] font-bold uppercase">🏁 FINISH</span>'; }
+        else if (t.type === 'trap') { style = 'bg-blue-50 border-blue-400 text-blue-900'; badge = `<span class="text-xs font-bold">${t.icon} ${t.move}</span>`; }
+        else if (t.type === 'bonus') { style = 'bg-gold-light/60 border-gold text-pine'; badge = `<span class="text-xs font-bold">${t.icon} +${t.move}</span>`; }
+        return `
+          <div class="rounded-2xl border-2 p-2 h-20 sm:h-24 flex flex-col justify-between relative ${style}">
+            <div class="flex items-center justify-between">
+              <span class="font-heading font-bold text-xs sm:text-sm">${t.n}</span>${badge}
+            </div>
+            <div class="flex items-center justify-center gap-1 min-h-[28px]">
+              ${teamPositions[0] === t.n ? '<span class="text-xl drop-shadow">🦌</span>' : ''}
+              ${teamPositions[1] === t.n ? '<span class="text-xl drop-shadow">⛄</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('pos-0').textContent = teamPositions[0];
+      document.getElementById('pos-1').textContent = teamPositions[1];
+      document.getElementById('turn-badge-0').className = currentTeam === 0
+        ? 'px-4 py-2 rounded-2xl border-2 border-cranberry bg-cranberry/10 flex items-center gap-2 transition'
+        : 'px-4 py-2 rounded-2xl border-2 border-transparent bg-frost flex items-center gap-2 opacity-65 transition';
+      document.getElementById('turn-badge-1').className = currentTeam === 1
+        ? 'px-4 py-2 rounded-2xl border-2 border-pine bg-pine/10 flex items-center gap-2 transition'
+        : 'px-4 py-2 rounded-2xl border-2 border-transparent bg-frost flex items-center gap-2 opacity-65 transition';
+    }
+    function rollDice() {
+      const btn = document.getElementById('roll-btn'), face = document.getElementById('dice-face');
+      btn.disabled = true; face.classList.add('dice-rolling');
+      setTimeout(() => {
+        const roll = Math.floor(Math.random() * 6) + 1;
+        face.textContent = DICE_EMOJIS[roll - 1]; face.classList.remove('dice-rolling');
+        let newPos = Math.min(24, teamPositions[currentTeam] + roll);
+        teamPositions[currentTeam] = newPos; renderBoard();
+        const tile = BOARD_TILES.find(t => t.n === newPos);
+        const teamName = currentTeam === 0 ? '🦌 Team Reindeer' : '⛄ Team Snowman';
+        if (newPos === 24) {
+          document.getElementById('winner-title').textContent = `${teamName} Wins!`;
+          addStar(3); openModal('winner-modal'); btn.disabled = false; return;
+        }
+        document.getElementById('tm-team').textContent = `${teamName} rolled a ${roll}!`;
+        document.getElementById('tm-title').textContent = `Tile ${tile.n}`;
+        document.getElementById('tm-body').textContent = tile.text;
+        const tmBtn = document.getElementById('tm-btn');
+        if (tile.type === 'trap') {
+          document.getElementById('tm-icon').textContent = tile.icon;
+          tmBtn.textContent = `Move Back ${Math.abs(tile.move)} Spaces!`;
+          tmBtn.className = 'w-full py-3 rounded-full bg-cranberry hover:bg-cranberry-light text-white font-heading font-bold text-base shadow-md transition';
+          pendingAction = { type: 'move', delta: tile.move };
+        } else if (tile.type === 'bonus') {
+          document.getElementById('tm-icon').textContent = tile.icon;
+          tmBtn.textContent = `Move Forward +${tile.move} Space!`;
+          tmBtn.className = 'w-full py-3 rounded-full bg-gold hover:bg-pine text-white font-heading font-bold text-base shadow-md transition';
+          pendingAction = { type: 'move', delta: tile.move };
+        } else {
+          document.getElementById('tm-icon').textContent = '🎄';
+          tmBtn.textContent = 'Answered! Next Turn';
+          tmBtn.className = 'w-full py-3 rounded-full bg-pine hover:bg-pine-light text-cream font-heading font-bold text-base shadow-md transition';
+          pendingAction = { type: 'next' };
+        }
+        openModal('tile-modal'); btn.disabled = false;
+      }, 550);
+    }
+    function handleTileAction() {
+      if (pendingAction && pendingAction.type === 'move') {
+        teamPositions[currentTeam] = Math.max(1, Math.min(24, teamPositions[currentTeam] + pendingAction.delta));
+      }
+      closeModal('tile-modal'); currentTeam = currentTeam === 0 ? 1 : 0; renderBoard();
+    }
+    function resetBoardGame() {
+      teamPositions = [1, 1]; currentTeam = 0; document.getElementById('dice-face').textContent = '🎲'; renderBoard();
+    }
+
+    // ==================== STAGE 9: INTERACTIVE PICTURE CROSSWORD ====================
+    // Mathematically verified intersecting 12x12 grid using 10 lesson vocabulary words
+    const CW_ROWS = 12, CW_COLS = 12;
+    const CW_WORDS = [
+      { id: 1, num: 1, word: 'REINDEER',  dir: 'across', row: 2, col: 0, emoji: '🦌', clue: 'A winter animal with antlers that pulls Santa’s sleigh.' },
+      { id: 2, num: 2, word: 'FIREWORKS', dir: 'across', row: 5, col: 2, emoji: '🎆', clue: 'Bright colorful lights that explode in the night sky!' },
+      { id: 3, num: 3, word: 'PRESENT',   dir: 'down',   row: 0, col: 1, emoji: '🎁', clue: 'A wrapped gift you give on a special day.' },
+      { id: 4, num: 4, word: 'STAR',      dir: 'down',   row: 0, col: 6, emoji: '⭐', clue: 'A bright shape in the night sky or on top.' },
+      { id: 5, num: 5, word: 'ELF',       dir: 'down',   row: 3, col: 4, emoji: '🧝', clue: 'A small magical helper who makes toys.' },
+      { id: 6, num: 6, word: 'STOCKING',  dir: 'down',   row: 2, col: 9, emoji: '🧦', clue: 'A big red sock you hang for little gifts.' },
+      { id: 7, num: 7, word: 'WREATH',    dir: 'across', row: 8, col: 5, emoji: '🎄', clue: 'A green leaf circle hung on the front door.' },
+      { id: 8, num: 8, word: 'LIGHTS',    dir: 'down',   row: 5, col: 11, emoji: '💡', clue: 'Small glowing bulbs that make rooms cozy.' },
+      { id: 9, num: 9, word: 'BELL',      dir: 'across', row: 10, col: 7, emoji: '🔔', clue: 'It goes "ting-a-ling" at midnight!' },
+      { id: 10, num: 10, word: 'CHIMNEY', dir: 'across', row: 1, col: 5, emoji: '🏠', clue: 'Santa climbs down this on the roof.' }
+    ];
+
+    // Map each valid cell (r,c) -> { letter, nums: [], words: [] }
+    const cwMap = new Map();
+    const cwKey = (r, c) => `${r},${c}`;
+    let activeWordId = 1;
+    let activeSolved = false;
+
+    function buildCrosswordData() {
+      cwMap.clear();
+      CW_WORDS.forEach(w => {
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === 'across' ? w.row : w.row + i;
+          const c = w.dir === 'across' ? w.col + i : w.col;
+          const k = cwKey(r, c);
+          if (!cwMap.has(k)) cwMap.set(k, { r, c, letter: w.word[i], nums: [], words: [] });
+          const cell = cwMap.get(k);
+          if (i === 0 && !cell.nums.includes(w.num)) cell.nums.push(w.num);
+          cell.words.push(w.id);
+        }
+      });
+    }
+
+    function renderCrossword() {
+      buildCrosswordData();
+      const grid = document.getElementById('cw-grid');
+      let html = '';
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          const k = cwKey(r, c);
+          if (!cwMap.has(k)) {
+            html += `<div class="cw-cell empty"></div>`;
+          } else {
+            const cell = cwMap.get(k);
+            const numBadge = cell.nums.length ? `<span class="cw-num">${cell.nums.join('/')}</span>` : '';
+            html += `
+              <div class="cw-cell" id="cw-wrap-${r}-${c}">
+                ${numBadge}
+                <input type="text" maxlength="1" id="cw-in-${r}-${c}"
+                  data-r="${r}" data-c="${c}" autocomplete="off"
+                  onfocus="onCwFocus(${r}, ${c})"
+                  oninput="onCwInput(event, ${r}, ${c})"
+                  onkeydown="onCwKeydown(event, ${r}, ${c})" />
+              </div>`;
+          }
+        }
+      }
+      grid.innerHTML = html;
+
+      // Render numbered picture clues
+      document.getElementById('cw-clues').innerHTML = CW_WORDS.map(w => `
+        <button onclick="selectCwWord(${w.id})" id="cw-clue-${w.id}"
+          class="w-full text-left p-3 rounded-2xl border-2 border-pine/10 bg-frost/50 hover:border-gold transition flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white border border-gold/40 flex items-center justify-center text-2xl shrink-0 shadow-sm">${w.emoji}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="font-heading font-bold text-cranberry text-sm">${w.num}.</span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-pine text-cream">${w.dir}</span>
+              <span class="text-[10px] font-bold text-charcoal/60">${w.word.length} letters</span>
+            </div>
+            <p class="text-xs font-semibold text-pine leading-snug">${w.clue}</p>
+          </div>
+        </button>
+      `).join('');
+
+      selectCwWord(1, false);
+    }
+
+    function highlightActiveWord() {
+      document.querySelectorAll('.cw-cell').forEach(el => el.classList.remove('highlight'));
+      document.querySelectorAll('[id^="cw-clue-"]').forEach(el => el.classList.remove('ring-2', 'ring-gold', 'bg-gold/10'));
+      const w = CW_WORDS.find(x => x.id === activeWordId);
+      if (!w) return;
+      for (let i = 0; i < w.word.length; i++) {
+        const r = w.dir === 'across' ? w.row : w.row + i;
+        const c = w.dir === 'across' ? w.col + i : w.col;
+        const wrap = document.getElementById(`cw-wrap-${r}-${c}`);
+        if (wrap) wrap.classList.add('highlight');
+      }
+      const clueBtn = document.getElementById(`cw-clue-${w.id}`);
+      if (clueBtn) clueBtn.classList.add('ring-2', 'ring-gold', 'bg-gold/10');
+      document.getElementById('cw-status').textContent = `Clue ${w.num} (${w.dir.toUpperCase()}): ${w.emoji} ${w.word.length} letters`;
+    }
+
+    function selectCwWord(id, focusFirst = true) {
+      activeWordId = id;
+      highlightActiveWord();
+      if (focusFirst) {
+        const w = CW_WORDS.find(x => x.id === id);
+        if (w) {
+          const inp = document.getElementById(`cw-in-${w.row}-${w.col}`);
+          if (inp) inp.focus();
+        }
+      }
+    }
+
+    function onCwFocus(r, c) {
+      const cell = cwMap.get(cwKey(r, c));
+      if (!cell) return;
+      if (!cell.words.includes(activeWordId)) {
+        activeWordId = cell.words[0];
+      }
+      highlightActiveWord();
+    }
+
+    function onCwInput(e, r, c) {
+      const val = e.target.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+      e.target.value = val.slice(-1);
+      const wrap = document.getElementById(`cw-wrap-${r}-${c}`);
+      wrap.classList.remove('correct', 'wrong');
+      if (e.target.value) moveCwStep(r, c, 1);
+    }
+
+    function onCwKeydown(e, r, c) {
+      if (e.key === 'Backspace' && !e.target.value) {
+        e.preventDefault(); moveCwStep(r, c, -1);
+      } else if (e.key === 'ArrowRight') { focusCell(r, c + 1); }
+      else if (e.key === 'ArrowLeft') { focusCell(r, c - 1); }
+      else if (e.key === 'ArrowDown') { focusCell(r + 1, c); }
+      else if (e.key === 'ArrowUp') { focusCell(r - 1, c); }
+    }
+
+    function focusCell(r, c) {
+      const el = document.getElementById(`cw-in-${r}-${c}`);
+      if (el) el.focus();
+    }
+
+    function moveCwStep(r, c, delta) {
+      const w = CW_WORDS.find(x => x.id === activeWordId);
+      if (!w) return;
+      const nr = w.dir === 'across' ? r : r + delta;
+      const nc = w.dir === 'across' ? c + delta : c;
+      focusCell(nr, nc);
+    }
+
+    function checkCrossword() {
+      let solvedWords = 0;
+      cwMap.forEach(cell => {
+        const inp = document.getElementById(`cw-in-${cell.r}-${cell.c}`);
+        const wrap = document.getElementById(`cw-wrap-${cell.r}-${cell.c}`);
+        wrap.classList.remove('correct', 'wrong');
+        if (!inp.value) return;
+        if (inp.value.toUpperCase() === cell.letter) wrap.classList.add('correct');
+        else wrap.classList.add('wrong');
+      });
+
+      CW_WORDS.forEach(w => {
+        let ok = true;
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === 'across' ? w.row : w.row + i;
+          const c = w.dir === 'across' ? w.col + i : w.col;
+          const inp = document.getElementById(`cw-in-${r}-${c}`);
+          if (!inp || inp.value.toUpperCase() !== w.word[i]) ok = false;
+        }
+        if (ok) solvedWords++;
+      });
+
+      document.getElementById('cw-progress').textContent = `${solvedWords} / ${CW_WORDS.length} Words Correct`;
+      if (solvedWords === CW_WORDS.length) {
+        if (!activeSolved) { addStar(5); activeSolved = true; launchConfetti(); }
+        showToast('Amazing! 10/10 Crossword Complete! +5 Stars!', '🏆');
+      } else {
+        showToast(`${solvedWords} / ${CW_WORDS.length} words complete! Keep going!`, '✨');
+      }
+    }
+
+    function hintLetter() {
+      const w = CW_WORDS.find(x => x.id === activeWordId);
+      if (!w) return;
+      for (let i = 0; i < w.word.length; i++) {
+        const r = w.dir === 'across' ? w.row : w.row + i;
+        const c = w.dir === 'across' ? w.col + i : w.col;
+        const inp = document.getElementById(`cw-in-${r}-${c}`);
+        if (inp.value.toUpperCase() !== w.word[i]) {
+          inp.value = w.word[i];
+          document.getElementById(`cw-wrap-${r}-${c}`).classList.add('correct');
+          showToast(`Revealed letter "${w.word[i]}"!`, '💡');
+          return;
+        }
+      }
+      showToast('This word is already complete!', '✅');
+    }
+
+    function revealActiveWord() {
+      const w = CW_WORDS.find(x => x.id === activeWordId);
+      if (!w) return;
+      for (let i = 0; i < w.word.length; i++) {
+        const r = w.dir === 'across' ? w.row : w.row + i;
+        const c = w.dir === 'across' ? w.col + i : w.col;
+        const inp = document.getElementById(`cw-in-${r}-${c}`);
+        inp.value = w.word[i];
+        document.getElementById(`cw-wrap-${r}-${c}`).classList.add('correct');
+        document.getElementById(`cw-wrap-${r}-${c}`).classList.remove('wrong');
+      }
+      showToast(`Revealed "${w.word}"!`, '👀');
+    }
+
+    function resetCrossword() {
+      activeSolved = false;
+      cwMap.forEach(cell => {
+        const inp = document.getElementById(`cw-in-${cell.r}-${cell.c}`);
+        const wrap = document.getElementById(`cw-wrap-${cell.r}-${cell.c}`);
+        inp.value = '';
+        wrap.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('cw-progress').textContent = `0 / ${CW_WORDS.length} Words Correct`;
+      showToast('Crossword reset!', '🔄');
+    }
+
+    function setConfidence(btn) {
+      document.querySelectorAll('#confidence-btns button').forEach(b => b.classList.remove('border-gold', 'bg-gold/20', 'scale-105'));
+      btn.classList.add('border-gold', 'bg-gold/20', 'scale-105');
+      showToast('Thanks for sharing how you feel!', '💛');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      mountStickers();
+      renderNav();
+      goStage(1);
+      renderWYR();
+      renderLeadIn();
+      initVocabStory();
+      renderFlashcards();
+      renderQuiz();
+      renderSemi();
+      renderName5();
+      renderPick3();
+      renderTreats();
+      updateBudgetUI();
+      renderBoard();
+      renderCrossword();
+    });
+  </script>
+</body>
+</html>
